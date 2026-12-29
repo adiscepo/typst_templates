@@ -118,28 +118,28 @@
       if (subtitle != none) {
         align(horizon, text(font: fonts.secondary, size: 1.2em, subtitle))
       },
-    if tags != none {
-      // Tags
-      let colors = (blue, red, yellow, green, orange, purple)
-      if tags.len() > 0 {
-        stack(
-          dir: ltr,
-          spacing: 5pt,
-          ..tags
-            .enumerate()
-            .map(((i, tag)) => {
-              let c = colors.at(calc.rem(i, colors.len()))
-              box(
-                inset: (x: 4pt),
-                outset: (y: 4pt),
-                stroke: 0.4pt + c.darken(50%),
-                fill: c.lighten(90%),
-                text(tag, font: fonts.tertiary, size: 0.7em, fill: c.darken(75%)),
-              )
-            }),
-        )
-      }
-    },
+      if tags != none {
+        // Tags
+        let colors = (blue, red, yellow, green, orange, purple)
+        if tags.len() > 0 {
+          stack(
+            dir: ltr,
+            spacing: 5pt,
+            ..tags
+              .enumerate()
+              .map(((i, tag)) => {
+                let c = colors.at(calc.rem(i, colors.len()))
+                box(
+                  inset: (x: 4pt),
+                  outset: (y: 4pt),
+                  stroke: 0.4pt + c.darken(50%),
+                  fill: c.lighten(90%),
+                  text(tag, font: fonts.tertiary, size: 0.7em, fill: c.darken(75%)),
+                )
+              }),
+          )
+        }
+      },
     ),
     align(right, stack(
       spacing: 6pt,
